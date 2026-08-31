@@ -2,549 +2,478 @@
 <html lang="si">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
 <title>StudyVerse 📚💡</title>
 
 <style>
 *{
-  margin:0;
-  padding:0;
-  box-sizing:border-box;
-  font-family:"Noto Sans Sinhala",Arial,sans-serif;
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,"Noto Sans Sinhala",sans-serif;
 }
 
 :root{
-  --bg:#f5f7ff;
-  --card:#fff;
-  --text:#172033;
-  --muted:#737b8f;
-  --primary:#675cff;
-  --primary2:#9b7cff;
-  --border:#e6e8f0;
-  --success:#20a866;
-  --danger:#e94c5b;
-  --shadow:0 15px 40px rgba(50,50,90,.09);
+    --bg:#f5f7ff;
+    --card:#ffffff;
+    --text:#172033;
+    --muted:#70798c;
+    --primary:#6c63ff;
+    --secondary:#8e7dff;
+    --border:#e8eaf2;
+    --shadow:0 10px 35px rgba(50,50,93,.08);
 }
 
 body.dark{
-  --bg:#0d111b;
-  --card:#171d2a;
-  --text:#f5f7ff;
-  --muted:#aab1c2;
-  --border:#293141;
-  --shadow:0 15px 40px rgba(0,0,0,.28);
+    --bg:#10131c;
+    --card:#181d29;
+    --text:#f4f6ff;
+    --muted:#a7aec0;
+    --border:#292f3d;
+    --shadow:0 10px 35px rgba(0,0,0,.25);
 }
 
 body{
-  background:var(--bg);
-  color:var(--text);
-  transition:.3s;
+    background:var(--bg);
+    color:var(--text);
+    transition:.3s;
 }
 
 /* LOGIN */
 
 #loginPage{
-  min-height:100vh;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  padding:20px;
-  background:
-    radial-gradient(circle at 10% 10%,#ddd9ff,transparent 35%),
-    radial-gradient(circle at 90% 90%,#ccefff,transparent 35%),
-    var(--bg);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:20px;
+    background:
+      radial-gradient(circle at top left,#dcd9ff,transparent 35%),
+      radial-gradient(circle at bottom right,#c8f2ff,transparent 35%),
+      var(--bg);
 }
 
-.login{
-  width:100%;
-  max-width:430px;
-  background:var(--card);
-  border:1px solid var(--border);
-  padding:32px 26px;
-  border-radius:30px;
-  box-shadow:var(--shadow);
-  text-align:center;
-  animation:up .7s ease;
-}
-
-@keyframes up{
-  from{opacity:0;transform:translateY(25px)}
-  to{opacity:1;transform:translateY(0)}
+.login-box{
+    width:100%;
+    max-width:430px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:28px;
+    padding:35px 28px;
+    box-shadow:var(--shadow);
+    text-align:center;
 }
 
 .logo{
-  width:82px;
-  height:82px;
-  margin:auto;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  border-radius:25px;
-  font-size:40px;
-  color:white;
-  background:linear-gradient(135deg,var(--primary),var(--primary2));
-  box-shadow:0 15px 30px #675cff45;
+    width:75px;
+    height:75px;
+    border-radius:22px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:36px;
+    background:linear-gradient(135deg,#6c63ff,#a98cff);
+    color:white;
+    box-shadow:0 12px 25px rgba(108,99,255,.25);
 }
 
-.login h1{
-  margin-top:18px;
-  font-size:30px;
+.login-box h1{
+    margin-top:18px;
+    font-size:29px;
 }
 
-.login p{
-  color:var(--muted);
-  margin:8px 0 25px;
+.login-box p{
+    color:var(--muted);
+    margin:8px 0 25px;
 }
 
 .input{
-  width:100%;
-  padding:15px;
-  margin-bottom:12px;
-  border-radius:15px;
-  border:1px solid var(--border);
-  background:var(--bg);
-  color:var(--text);
-  outline:none;
+    width:100%;
+    padding:15px;
+    border-radius:14px;
+    border:1px solid var(--border);
+    background:var(--bg);
+    color:var(--text);
+    outline:none;
+    margin-bottom:13px;
 }
 
 .btn{
-  width:100%;
-  padding:15px;
-  border:0;
-  border-radius:15px;
-  background:linear-gradient(135deg,var(--primary),var(--primary2));
-  color:white;
-  font-size:15px;
-  font-weight:bold;
-  cursor:pointer;
-  transition:.2s;
+    width:100%;
+    border:0;
+    padding:15px;
+    border-radius:14px;
+    background:linear-gradient(135deg,var(--primary),var(--secondary));
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.2s;
 }
 
 .btn:hover{
-  transform:translateY(-2px);
+    transform:translateY(-2px);
 }
 
 .demo{
-  margin-top:14px;
-  font-size:12px;
-  color:var(--muted);
+    font-size:12px;
+    margin-top:15px;
+    color:var(--muted);
 }
 
 /* APP */
 
 #app{
-  display:none;
+    display:none;
 }
 
 header{
-  position:sticky;
-  top:0;
-  z-index:50;
-  height:70px;
-  background:var(--card);
-  border-bottom:1px solid var(--border);
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding:0 5%;
+    height:70px;
+    position:sticky;
+    top:0;
+    z-index:20;
+    background:var(--card);
+    border-bottom:1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 5%;
 }
 
 .brand{
-  font-size:21px;
-  font-weight:800;
+    font-weight:bold;
+    font-size:21px;
 }
 
-.headerActions{
-  display:flex;
-  align-items:center;
-  gap:9px;
+.header-right{
+    display:flex;
+    align-items:center;
+    gap:10px;
 }
 
-.icon{
-  width:42px;
-  height:42px;
-  border:1px solid var(--border);
-  background:var(--bg);
-  color:var(--text);
-  border-radius:13px;
-  cursor:pointer;
+.icon-btn{
+    width:42px;
+    height:42px;
+    border-radius:13px;
+    border:1px solid var(--border);
+    background:var(--bg);
+    color:var(--text);
+    cursor:pointer;
 }
 
-.profile{
-  padding:10px 13px;
-  border:1px solid var(--border);
-  background:var(--bg);
-  color:var(--text);
-  border-radius:13px;
-  cursor:pointer;
+.profile-btn{
+    padding:9px 13px;
+    border:0;
+    border-radius:13px;
+    background:var(--bg);
+    color:var(--text);
+    cursor:pointer;
 }
 
 .container{
-  width:91%;
-  max-width:1150px;
-  margin:25px auto 100px;
-}
-
-/* PAGES */
-
-.page{
-  display:none;
-}
-
-.page.active{
-  display:block;
-  animation:fade .35s ease;
-}
-
-@keyframes fade{
-  from{opacity:0}
-  to{opacity:1}
+    width:90%;
+    max-width:1200px;
+    margin:25px auto 100px;
 }
 
 /* HERO */
 
 .hero{
-  padding:28px;
-  border-radius:27px;
-  color:white;
-  background:linear-gradient(135deg,#675cff,#8f78ff,#55c9ff);
-  box-shadow:0 18px 40px #675cff35;
+    background:linear-gradient(135deg,#6c63ff,#8f7cff,#5cc8ff);
+    color:white;
+    padding:28px;
+    border-radius:25px;
+    box-shadow:0 15px 35px rgba(108,99,255,.2);
 }
 
 .hero h2{
-  font-size:26px;
-  margin-bottom:8px;
+    font-size:26px;
+    margin-bottom:8px;
 }
 
 .hero p{
-  opacity:.9;
-  line-height:1.6;
+    opacity:.9;
 }
 
-.stats{
-  display:flex;
-  flex-wrap:wrap;
-  gap:10px;
-  margin-top:20px;
+.hero-stats{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    margin-top:20px;
 }
 
 .stat{
-  padding:12px 15px;
-  background:#ffffff20;
-  border-radius:14px;
-  backdrop-filter:blur(10px);
+    background:rgba(255,255,255,.17);
+    padding:13px 17px;
+    border-radius:15px;
+    backdrop-filter:blur(10px);
 }
 
-/* COMMON */
+/* GRID */
 
-.title{
-  margin:30px 0 15px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
+.section-title{
+    margin:30px 0 15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
 }
 
 .grid{
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:15px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
 }
 
 .card{
-  background:var(--card);
-  border:1px solid var(--border);
-  border-radius:21px;
-  padding:20px;
-  box-shadow:var(--shadow);
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:20px;
+    box-shadow:var(--shadow);
 }
 
 .subject{
-  cursor:pointer;
-  transition:.25s;
+    cursor:pointer;
+    transition:.25s;
 }
 
 .subject:hover{
-  transform:translateY(-6px);
+    transform:translateY(-5px);
 }
 
-.subjectIcon{
-  font-size:38px;
-  margin-bottom:13px;
+.subject-icon{
+    font-size:35px;
+    margin-bottom:13px;
+}
+
+.subject h3{
+    margin-bottom:5px;
 }
 
 .small{
-  color:var(--muted);
-  font-size:13px;
+    color:var(--muted);
+    font-size:13px;
 }
+
+/* PROGRESS */
 
 .progress{
-  width:100%;
-  height:9px;
-  background:var(--border);
-  border-radius:20px;
-  overflow:hidden;
-  margin-top:12px;
+    height:9px;
+    border-radius:10px;
+    background:var(--border);
+    overflow:hidden;
+    margin-top:13px;
 }
 
-.bar{
-  height:100%;
-  width:65%;
-  background:linear-gradient(90deg,var(--primary),var(--primary2));
-}
-
-/* MOTIVATION */
-
-.motivation{
-  line-height:1.7;
+.progress-bar{
+    height:100%;
+    width:65%;
+    background:linear-gradient(90deg,#6c63ff,#9d8cff);
 }
 
 /* COUNTDOWN */
 
-.countGrid{
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:15px;
+.countdown-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
 }
 
-.count{
-  text-align:center;
+.count-card{
+    text-align:center;
 }
 
-.countNumber{
-  font-size:32px;
-  font-weight:800;
-  margin:10px 0 3px;
-}
-
-/* LESSONS */
-
-.lessonGrid{
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:15px;
-}
-
-.lesson{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-}
-
-.lesson button{
-  width:auto;
-  padding:10px 15px;
+.count-number{
+    font-size:28px;
+    font-weight:bold;
+    margin-top:8px;
 }
 
 /* MCQ */
 
 .question{
-  font-size:20px;
-  font-weight:700;
-  line-height:1.6;
-  margin:20px 0;
+    font-size:19px;
+    line-height:1.5;
+    margin-bottom:18px;
 }
 
 .option{
-  display:block;
-  width:100%;
-  padding:14px;
-  margin:9px 0;
-  border:1px solid var(--border);
-  border-radius:14px;
-  background:var(--bg);
-  color:var(--text);
-  cursor:pointer;
-  text-align:left;
+    width:100%;
+    padding:14px;
+    margin:8px 0;
+    border-radius:13px;
+    border:1px solid var(--border);
+    background:var(--bg);
+    color:var(--text);
+    cursor:pointer;
+    text-align:left;
 }
 
 .option:hover{
-  border-color:var(--primary);
+    border-color:var(--primary);
 }
 
-.option.correct{
-  border-color:var(--success);
-  background:#20a86618;
+.correct{
+    border-color:#27ae60!important;
 }
 
-.option.wrong{
-  border-color:var(--danger);
-  background:#e94c5b18;
-}
-
-#nextBtn{
-  display:none;
-  margin-top:15px;
+.wrong{
+    border-color:#e74c3c!important;
 }
 
 /* PROFILE */
 
-.profileCard{
-  text-align:center;
-  max-width:600px;
-  margin:auto;
+.profile-card{
+    text-align:center;
 }
 
 .avatar{
-  width:95px;
-  height:95px;
-  margin:5px auto 15px;
-  border-radius:50%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:40px;
-  color:white;
-  background:linear-gradient(135deg,var(--primary),var(--primary2));
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    margin:10px auto 15px;
+    background:linear-gradient(135deg,#6c63ff,#a98cff);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:35px;
 }
 
 .badges{
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:9px;
-  margin:20px 0;
+    display:flex;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-top:15px;
 }
 
 .badge{
-  padding:10px 13px;
-  border:1px solid var(--border);
-  background:var(--bg);
-  border-radius:13px;
+    padding:10px 13px;
+    background:var(--bg);
+    border-radius:12px;
+    border:1px solid var(--border);
 }
 
-/* PAPERS */
+/* NAV */
 
-.paperIcon{
-  font-size:35px;
-  margin-bottom:10px;
+.bottom-nav{
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    z-index:30;
+    height:70px;
+    background:var(--card);
+    border-top:1px solid var(--border);
+    display:flex;
+    justify-content:center;
+    gap:35px;
 }
 
-/* BOTTOM NAV */
-
-.bottomNav{
-  position:fixed;
-  bottom:0;
-  left:0;
-  right:0;
-  height:72px;
-  background:var(--card);
-  border-top:1px solid var(--border);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:35px;
-  z-index:100;
+.nav-btn{
+    background:none;
+    border:0;
+    color:var(--muted);
+    font-size:12px;
+    cursor:pointer;
+    padding:8px;
 }
 
-.nav{
-  border:0;
-  background:none;
-  color:var(--muted);
-  cursor:pointer;
-  font-size:12px;
+.nav-btn span{
+    display:block;
+    font-size:22px;
+    margin-bottom:2px;
 }
 
-.nav span{
-  display:block;
-  font-size:22px;
-  margin-bottom:2px;
+/* PAGES */
+
+.page{
+    display:none;
+}
+
+.page.active{
+    display:block;
 }
 
 /* MOBILE */
 
-@media(max-width:850px){
+@media(max-width:800px){
+    .grid{
+        grid-template-columns:repeat(2,1fr);
+    }
 
-  .grid{
-    grid-template-columns:repeat(2,1fr);
-  }
-
+    .countdown-grid{
+        grid-template-columns:1fr;
+    }
 }
 
-@media(max-width:550px){
+@media(max-width:500px){
+    header{
+        padding:0 4%;
+    }
 
-  header{
-    padding:0 4%;
-  }
+    .brand{
+        font-size:17px;
+    }
 
-  .brand{
-    font-size:17px;
-  }
+    .container{
+        width:92%;
+    }
 
-  .profile{
-    font-size:12px;
-  }
+    .grid{
+        grid-template-columns:1fr 1fr;
+        gap:10px;
+    }
 
-  .container{
-    width:93%;
-  }
+    .card{
+        padding:15px;
+    }
 
-  .grid{
-    grid-template-columns:1fr 1fr;
-    gap:10px;
-  }
+    .hero{
+        padding:22px;
+    }
 
-  .card{
-    padding:15px;
-  }
-
-  .hero{
-    padding:22px;
-  }
-
-  .hero h2{
-    font-size:22px;
-  }
-
-  .countGrid{
-    grid-template-columns:1fr;
-  }
-
-  .lessonGrid{
-    grid-template-columns:1fr;
-  }
-
-  .bottomNav{
-    justify-content:space-around;
-    gap:0;
-  }
-
+    .bottom-nav{
+        gap:5px;
+        justify-content:space-around;
+    }
 }
 </style>
 </head>
 
 <body>
 
-
-<!-- ================= LOGIN ================= -->
+<!-- LOGIN -->
 
 <section id="loginPage">
 
-<div class="login">
+<div class="login-box">
 
 <div class="logo">📚</div>
 
 <h1>StudyVerse 📚💡</h1>
 
-<p>
-A/L journey එක smart විදිහට කරමු 🚀
-</p>
+<p>ඔයාගේ smart study journey එක අදින් පටන් ගමු! 🚀</p>
 
 <input
 id="nameInput"
 class="input"
+type="text"
 placeholder="ඔයාගේ නම">
 
 <input
 id="emailInput"
 class="input"
+type="text"
 placeholder="Email / Phone Number">
 
 <button class="btn" onclick="login()">
-🚀 Login වෙන්න
+🚀 StudyVerse වෙත ඇතුල් වෙන්න
 </button>
 
 <div class="demo">
-Free Prototype • StudyVerse
+Demo version • Free to use
 </div>
 
 </div>
@@ -552,7 +481,7 @@ Free Prototype • StudyVerse
 </section>
 
 
-<!-- ================= APP ================= -->
+<!-- APP -->
 
 <div id="app">
 
@@ -562,12 +491,14 @@ Free Prototype • StudyVerse
 📚 StudyVerse
 </div>
 
-<div class="headerActions">
+<div class="header-right">
 
-<button class="icon" onclick="toggleDark()">🌙</button>
+<button class="icon-btn" onclick="toggleDark()">
+🌙
+</button>
 
-<button class="profile" onclick="showPage('profile')">
-👤 <span id="headerName">Student</span>
+<button class="profile-btn" onclick="showPage('profile')">
+👤 <span id="profileName">Student</span>
 </button>
 
 </div>
@@ -578,22 +509,24 @@ Free Prototype • StudyVerse
 <main class="container">
 
 
-<!-- ================= DASHBOARD ================= -->
+<!-- DASHBOARD -->
 
 <section id="dashboard" class="page active">
 
 <div class="hero">
 
-<h2 id="welcome">ආයුබෝවන්! 👋</h2>
+<h2 id="welcome">
+ආයුබෝවන්! 👋
+</h2>
 
 <p>
-අදත් ඔයාගේ future එක වෙනුවෙන් එක step එකක් ගන්න. 💪
+අදත් පොඩි step එකක් ගන්න. ඔයාගේ future එක build වෙන්නේ අද කරන වැඩෙන්. 💪
 </p>
 
-<div class="stats">
+<div class="hero-stats">
 
 <div class="stat">
-🔥 <b id="streak">1</b> Days
+🔥 <b id="streak">1</b> Day Streak
 </div>
 
 <div class="stat">
@@ -609,171 +542,94 @@ Free Prototype • StudyVerse
 </div>
 
 
-<div class="title">
+<div class="section-title">
 <h2>📚 Subjects</h2>
 </div>
 
 
 <div class="grid">
 
-<div class="card subject"
-onclick="openSubject('Combined Mathematics','📐')">
-
-<div class="subjectIcon">📐</div>
-
+<div class="card subject" onclick="openSubject('Combined Mathematics')">
+<div class="subject-icon">📐</div>
 <h3>Maths</h3>
-
-<p class="small">
-Combined Mathematics
-</p>
-
-<div class="progress">
-<div class="bar" style="width:65%"></div>
+<p class="small">Combined Mathematics</p>
 </div>
 
-</div>
-
-
-<div class="card subject"
-onclick="openSubject('Biology','🧬')">
-
-<div class="subjectIcon">🧬</div>
-
+<div class="card subject" onclick="openSubject('Biology')">
+<div class="subject-icon">🧬</div>
 <h3>Biology</h3>
-
-<p class="small">
-Life & Science
-</p>
-
-<div class="progress">
-<div class="bar" style="width:48%"></div>
+<p class="small">Life & Science</p>
 </div>
 
-</div>
-
-
-<div class="card subject"
-onclick="openSubject('Physics','⚡')">
-
-<div class="subjectIcon">⚡</div>
-
+<div class="card subject" onclick="openSubject('Physics')">
+<div class="subject-icon">⚡</div>
 <h3>Physics</h3>
-
-<p class="small">
-Physics concepts
-</p>
-
-<div class="progress">
-<div class="bar" style="width:38%"></div>
+<p class="small">Physics concepts</p>
 </div>
 
-</div>
-
-
-<div class="card subject"
-onclick="openSubject('Chemistry','🧪')">
-
-<div class="subjectIcon">🧪</div>
-
+<div class="card subject" onclick="openSubject('Chemistry')">
+<div class="subject-icon">🧪</div>
 <h3>Chemistry</h3>
-
-<p class="small">
-Chemistry concepts
-</p>
-
-<div class="progress">
-<div class="bar" style="width:52%"></div>
-</div>
-
+<p class="small">Chemistry concepts</p>
 </div>
 
 </div>
 
 
-<div class="title">
+<div class="section-title">
 <h2>📈 Today's Progress</h2>
 </div>
 
 <div class="card">
 
-<p>
-Daily Study Goal
-<strong>65%</strong>
-</p>
+<p>අද Study Goal — <b>65%</b></p>
 
 <div class="progress">
-<div class="bar" style="width:65%"></div>
+<div class="progress-bar"></div>
 </div>
 
 <p class="small" style="margin-top:10px">
-🎯 තව ටිකක් study කරලා අද goal එක complete කරන්න!
+තව විනාඩි 42ක් study කළොත් අද goal එක complete! 🎯
 </p>
 
 </div>
 
 
-<div class="title">
-<h2>💡 Daily Motivation</h2>
+<div class="section-title">
+<h2>💡 අදගේ Motivation</h2>
 </div>
 
-<div class="card motivation">
+<div class="card">
 
 <h3 id="motivation">
-Loading...
+"ඔයාට බැරි කියලා හිතෙන තැන තමයි තව ටිකක් උත්සාහ කරන්න ඕන තැන." 💜
 </h3>
 
 </div>
 
 
-<div class="title">
+<div class="section-title">
 <h2>⏳ A/L Countdown</h2>
 </div>
 
+<div class="countdown-grid">
 
-<div class="countGrid">
-
-<div class="card count">
-
-<h3>🎓 A/L 2027</h3>
-
-<div class="countNumber" id="count2027">
---
+<div class="card count-card">
+<h3>A/L 2027</h3>
+<div class="count-number" id="count2027">--</div>
+<p class="small">Days Remaining</p>
 </div>
 
-<p class="small">
-Days Remaining
-</p>
-
+<div class="card count-card">
+<h3>A/L 2028</h3>
+<div class="count-number" id="count2028">--</div>
+<p class="small">Days Remaining</p>
 </div>
 
-
-<div class="card count">
-
-<h3>🎓 A/L 2028</h3>
-
-<div class="countNumber" id="count2028">
---
-</div>
-
-<p class="small">
-Days Remaining
-</p>
-
-</div>
-
-
-<div class="card count">
-
-<h3>🎓 A/L 2029</h3>
-
-<div class="countNumber" id="count2029">
---
-</div>
-
-<p class="small">
-Days Remaining
-</p>
-
+<div class="card count-card">
+<h3>A/L 2029</h3>
+<div class="count-number" id="count2029">--</div>
+<p class="small">Days Remaining</p>
 </div>
 
 </div>
@@ -781,112 +637,58 @@ Days Remaining
 </section>
 
 
-<!-- ================= SUBJECT ================= -->
+<!-- SUBJECT PAGE -->
 
 <section id="subjectPage" class="page">
 
-<div class="title">
-
-<h2 id="subjectTitle">
-📚 Subject
-</h2>
-
+<div class="section-title">
+<h2 id="subjectTitle">📚 Subject</h2>
 </div>
 
+<div class="grid">
 
-<div class="card">
-
-<p class="small">
-ඔයාට අද කරන්න පුළුවන් study activities 👇
-</p>
-
-<br>
-
-<div class="lessonGrid">
-
-<div class="card lesson">
-
-<div>
-<h3>🧠 Mind Maps</h3>
+<div class="card subject">
+<div class="subject-icon">🧠</div>
+<h3>Mind Maps</h3>
 <p class="small">Sinhala mind maps</p>
 </div>
 
-<button class="btn"
-onclick="comingSoon('Mind Maps')">
-Open
-</button>
-
+<div class="card subject">
+<div class="subject-icon">📝</div>
+<h3>Short Notes</h3>
+<p class="small">Quick revision notes</p>
 </div>
 
-
-<div class="card lesson">
-
-<div>
-<h3>📝 Short Notes</h3>
-<p class="small">Quick revision</p>
-</div>
-
-<button class="btn"
-onclick="comingSoon('Short Notes')">
-Open
-</button>
-
-</div>
-
-
-<div class="card lesson">
-
-<div>
-<h3>🎯 MCQ Test</h3>
+<div class="card subject" onclick="showPage('mcq')">
+<div class="subject-icon">🎯</div>
+<h3>MCQ Test</h3>
 <p class="small">Test your knowledge</p>
 </div>
 
-<button class="btn"
-onclick="startMCQ()">
-Start
-</button>
-
-</div>
-
-
-<div class="card lesson">
-
-<div>
-<h3>📄 Papers</h3>
+<div class="card subject">
+<div class="subject-icon">📄</div>
+<h3>Past Papers</h3>
 <p class="small">Past & model papers</p>
-</div>
-
-<button class="btn"
-onclick="showPage('papers')">
-Open
-</button>
-
-</div>
-
 </div>
 
 </div>
 
 <br>
 
-<button class="btn"
-onclick="showPage('dashboard')">
-← Dashboard
+<button class="btn" onclick="showPage('dashboard')">
+← Dashboard වෙත
 </button>
 
 </section>
 
 
-<!-- ================= MCQ ================= -->
+<!-- MCQ PAGE -->
 
 <section id="mcq" class="page">
 
-<div class="title">
-
+<div class="section-title">
 <h2>🎯 MCQ Arena</h2>
-
 </div>
-
 
 <div class="card">
 
@@ -894,18 +696,20 @@ onclick="showPage('dashboard')">
 Question <span id="qNumber">1</span> / 5
 </p>
 
+<br>
+
 <div class="question" id="question">
-Loading...
+2 + 2 = ?
 </div>
 
 <div id="options"></div>
 
-<p id="result"
-style="font-weight:bold;margin-top:15px">
-</p>
+<p id="result" style="margin-top:15px;font-weight:bold"></p>
 
-<button id="nextBtn"
+<button
+id="nextBtn"
 class="btn"
+style="margin-top:15px;display:none"
 onclick="nextQuestion()">
 Next Question →
 </button>
@@ -915,96 +719,41 @@ Next Question →
 </section>
 
 
-<!-- ================= PAPERS ================= -->
+<!-- PAPERS -->
 
 <section id="papers" class="page">
 
-<div class="title">
-
+<div class="section-title">
 <h2>📄 Papers Library</h2>
-
 </div>
-
 
 <div class="grid">
 
 <div class="card">
-
-<div class="paperIcon">📚</div>
-
-<h3>Past Papers</h3>
-
-<p class="small">
-A/L previous papers
-</p>
-
+<h3>📚 Past Papers</h3>
+<p class="small">A/L previous papers</p>
 <br>
-
-<button class="btn"
-onclick="paperMessage()">
-View
+<button class="btn" onclick="paperMessage()">
+View Papers
 </button>
-
 </div>
 
-
 <div class="card">
-
-<div class="paperIcon">📝</div>
-
-<h3>Model Papers</h3>
-
-<p class="small">
-Practice papers
-</p>
-
+<h3>📝 Model Papers</h3>
+<p class="small">Practice papers</p>
 <br>
-
-<button class="btn"
-onclick="paperMessage()">
-View
+<button class="btn" onclick="paperMessage()">
+View Papers
 </button>
-
 </div>
 
-
 <div class="card">
-
-<div class="paperIcon">🏫</div>
-
-<h3>School Papers</h3>
-
-<p class="small">
-School papers
-</p>
-
+<h3>🏫 School Papers</h3>
+<p class="small">School examination papers</p>
 <br>
-
-<button class="btn"
-onclick="paperMessage()">
-View
+<button class="btn" onclick="paperMessage()">
+View Papers
 </button>
-
-</div>
-
-
-<div class="card">
-
-<div class="paperIcon">⬇️</div>
-
-<h3>PDF Library</h3>
-
-<p class="small">
-Download section
-</p>
-
-<br>
-
-<button class="btn"
-onclick="paperMessage()">
-Open
-</button>
-
 </div>
 
 </div>
@@ -1012,66 +761,55 @@ Open
 </section>
 
 
-<!-- ================= PROFILE ================= -->
+<!-- PROFILE -->
 
 <section id="profile" class="page">
 
-<div class="card profileCard">
+<div class="card profile-card">
 
 <div class="avatar">
 👤
 </div>
 
-<h2 id="profileName">
+<h2 id="profileFullName">
 Student
 </h2>
 
-<p class="small"
-id="profileEmail">
+<p class="small" id="profileEmail">
 student@example.com
 </p>
 
 <br>
 
-<h3>
-🏆 Level:
-<span id="profileLevel">
-Learner
-</span>
-</h3>
+<h3>🏆 <span id="profileLevel">Learner</span></h3>
 
-<br>
-
-<h3>
-⭐ XP:
-<span id="profileXP">
-120
-</span>
-</h3>
+<p class="small">
+⭐ XP: <span id="profileXP">120</span>
+</p>
 
 <div class="progress">
-<div class="bar"
-id="profileBar"
-style="width:30%">
+<div class="progress-bar" id="profileProgress"></div>
 </div>
-</div>
-
 
 <div class="badges">
 
-<div class="badge">🔥 First Day</div>
+<div class="badge">
+🔥 First Day
+</div>
 
-<div class="badge">🎯 MCQ Starter</div>
+<div class="badge">
+🎯 MCQ Starter
+</div>
 
-<div class="badge">📚 Study Beginner</div>
-
-<div class="badge">⭐ XP Hunter</div>
+<div class="badge">
+📚 Study Beginner
+</div>
 
 </div>
 
+<br>
 
-<button class="btn"
-onclick="logout()">
+<button class="btn" onclick="logout()">
 🚪 Logout
 </button>
 
@@ -1083,52 +821,33 @@ onclick="logout()">
 </main>
 
 
-<!-- ================= NAV ================= -->
+<!-- NAVIGATION -->
 
-<nav class="bottomNav">
+<nav class="bottom-nav">
 
-<button class="nav"
-onclick="showPage('dashboard')">
-
+<button class="nav-btn" onclick="showPage('dashboard')">
 <span>🏠</span>
 Home
-
 </button>
 
-
-<button class="nav"
-onclick="showPage('subjectPage')">
-
+<button class="nav-btn" onclick="showPage('subjectPage')">
 <span>📚</span>
 Subjects
-
 </button>
 
-
-<button class="nav"
-onclick="startMCQ()">
-
+<button class="nav-btn" onclick="showPage('mcq')">
 <span>🎯</span>
 MCQ
-
 </button>
 
-
-<button class="nav"
-onclick="showPage('papers')">
-
+<button class="nav-btn" onclick="showPage('papers')">
 <span>📄</span>
 Papers
-
 </button>
 
-
-<button class="nav"
-onclick="showPage('profile')">
-
+<button class="nav-btn" onclick="showPage('profile')">
 <span>👤</span>
 Profile
-
 </button>
 
 </nav>
@@ -1138,366 +857,416 @@ Profile
 
 <script>
 
-/* ================= USER LOGIN ================= */
+/* LOGIN */
 
 function login(){
 
-  const name=
-    document.getElementById("nameInput").value.trim();
+    let name =
+        document.getElementById("nameInput").value.trim();
 
-  const email=
-    document.getElementById("emailInput").value.trim();
+    let email =
+        document.getElementById("emailInput").value.trim();
 
-  if(!name || !email){
+    if(name === "" || email === ""){
+        alert("කරුණාකර නම සහ Email / Phone Number එක දෙන්න ❤️");
+        return;
+    }
 
-    alert(
-      "❤️ කරුණාකර නම සහ Email / Phone Number එක ඇතුළත් කරන්න."
-    );
+    localStorage.setItem("studyName",name);
+    localStorage.setItem("studyEmail",email);
 
-    return;
-  }
+    loadUser();
 
-  localStorage.setItem("studyName",name);
-  localStorage.setItem("studyEmail",email);
+    document.getElementById("loginPage").style.display="none";
+    document.getElementById("app").style.display="block";
 
-  if(!localStorage.getItem("xp")){
-    localStorage.setItem("xp","120");
-  }
-
-  loadUser();
-
-  document.getElementById("loginPage")
-    .style.display="none";
-
-  document.getElementById("app")
-    .style.display="block";
-
-  showPage("dashboard");
+    showPage("dashboard");
 }
 
 
-/* ================= LOAD USER ================= */
+/* USER */
 
 function loadUser(){
 
-  const name=
-    localStorage.getItem("studyName")||"Student";
+    let name =
+        localStorage.getItem("studyName") || "Student";
 
-  const email=
-    localStorage.getItem("studyEmail")||"";
+    let email =
+        localStorage.getItem("studyEmail") || "";
 
-  document.getElementById("headerName")
-    .textContent=name;
+    document.getElementById("profileName").textContent=name;
+    document.getElementById("welcome").textContent=
+        "ආයුබෝවන් "+name+"! 👋";
 
-  document.getElementById("welcome")
-    .textContent=
-    "ආයුබෝවන් "+name+"! 👋";
+    document.getElementById("profileFullName").textContent=name;
+    document.getElementById("profileEmail").textContent=email;
 
-  document.getElementById("profileName")
-    .textContent=name;
-
-  document.getElementById("profileEmail")
-    .textContent=email;
-
-  updateXP();
 }
 
+window.onload=function(){
 
-/* ================= START ================= */
+    if(localStorage.getItem("studyName")){
 
-window.addEventListener("load",()=>{
+        document.getElementById("loginPage").style.display="none";
+        document.getElementById("app").style.display="block";
 
-  if(localStorage.getItem("studyName")){
+        loadUser();
 
-    document.getElementById("loginPage")
-      .style.display="none";
+    }
 
-    document.getElementById("app")
-      .style.display="block";
-
-    loadUser();
-  }
-
-  setMotivation();
-  updateCountdown();
-
-});
+    setMotivation();
+    updateCountdown();
+};
 
 
-/* ================= LOGOUT ================= */
+/* LOGOUT */
 
 function logout(){
 
-  localStorage.removeItem("studyName");
-  localStorage.removeItem("studyEmail");
+    localStorage.removeItem("studyName");
+    localStorage.removeItem("studyEmail");
 
-  location.reload();
+    location.reload();
 
 }
 
 
-/* ================= PAGE ================= */
+/* PAGE SYSTEM */
 
 function showPage(page){
 
-  document.querySelectorAll(".page")
+    document.querySelectorAll(".page")
     .forEach(p=>p.classList.remove("active"));
 
-  const selected=
-    document.getElementById(page);
+    document.getElementById(page)
+    .classList.add("active");
 
-  if(selected){
-    selected.classList.add("active");
-  }
-
-  window.scrollTo({
-    top:0,
-    behavior:"smooth"
-  });
+    window.scrollTo(0,0);
 
 }
 
 
-/* ================= SUBJECT ================= */
+/* SUBJECT */
 
-function openSubject(name,icon){
+function openSubject(subject){
 
-  document.getElementById("subjectTitle")
-    .textContent=
-    icon+" "+name;
+    document.getElementById("subjectTitle").textContent=
+        "📚 "+subject;
 
-  showPage("subjectPage");
+    showPage("subjectPage");
 
 }
 
 
-/* ================= DARK MODE ================= */
+/* DARK MODE */
 
 function toggleDark(){
 
-  document.body.classList.toggle("dark");
+    document.body.classList.toggle("dark");
 
-  localStorage.setItem(
-    "darkMode",
-    document.body.classList.contains("dark")
-  );
+    localStorage.setItem(
+        "darkMode",
+        document.body.classList.contains("dark")
+    );
 
 }
 
 if(localStorage.getItem("darkMode")==="true"){
-  document.body.classList.add("dark");
+    document.body.classList.add("dark");
 }
 
 
-/* ================= MOTIVATION ================= */
+/* MOTIVATION */
 
 const motivations=[
 
-"🌱 අද කරන පොඩි effort එක හෙට ලොකු result එකක් වෙනවා.",
+"ඔයාට බැරි කියලා හිතෙන තැන තමයි තව ටිකක් උත්සාහ කරන්න ඕන තැන. 💜",
 
-"💪 බැරි වුණා කියලා නවතින්න එපා. තව එක පාරක් try කරන්න.",
+"අද කරන පැය 1ක මහන්සිය හෙට result එකක් වෙලා එනවා. 🌱",
 
-"📚 Perfect වෙන්න ඕන නෑ. Consistent වෙන්න.",
+"Slow progress is still progress. ඉස්සරහටම යන්න! 🚀",
 
-"🚀 ඔයාගේ future එක build වෙන්නේ අද කරන decisions වලින්.",
+"අනිත් අය එක්ක compare වෙන්න එපා. ඊයේ හිටපු ඔයාට වඩා අද හොඳ වෙන්න. 💪",
 
-"⭐ ඊයේ හිටපු ඔයාට වඩා අද ටිකක් හොඳ වෙන්න.",
+"ඔයාගේ dream එකට අද එක step එකක් ළඟා වෙන්න. ⭐",
 
-"🧠 Mistakes කියන්නේ learning process එකේ කොටසක්.",
+"Perfect වෙන්න ඕන නෑ. Consistent වෙන්න. 🔥",
 
-"🔥 දවසකට පොඩි progress එකක් ඇති. නවතින්න එපා."
+"අද study කරන්න හිත නැති වුණත් විනාඩි 10කින් පටන් ගන්න. 📚"
 
 ];
 
 function setMotivation(){
 
-  const day=new Date().getDate();
+    let day =
+        new Date().getDate();
 
-  document.getElementById("motivation")
-    .textContent=
-      motivations[day % motivations.length];
+    document.getElementById("motivation")
+    .textContent =
+        motivations[day % motivations.length];
 
 }
 
 
-/* ================= COUNTDOWN ================= */
+/* COUNTDOWN */
 
 function updateCountdown(){
 
-  const now=new Date();
+    let now=new Date();
 
-  const years=[
-    ["count2027",2027],
-    ["count2028",2028],
-    ["count2029",2029]
-  ];
+    let years=[
+        {id:"count2027",year:2027},
+        {id:"count2028",year:2028},
+        {id:"count2029",year:2029}
+    ];
 
-  years.forEach(([id,year])=>{
+    years.forEach(item=>{
 
-    /*
-      August 1 used as a placeholder exam date.
-      Exact official A/L date can be changed later.
-    */
+        let target=
+            new Date(item.year,7,1);
 
-    const target=
-      new Date(year,7,1);
+        let diff=
+            target-now;
 
-    const difference=
-      target-now;
+        let days=
+            Math.max(
+                0,
+                Math.ceil(
+                    diff/(1000*60*60*24)
+                )
+            );
 
-    const days=
-      Math.max(
-        0,
-        Math.ceil(
-          difference/
-          (1000*60*60*24)
-        )
-      );
+        document.getElementById(item.id)
+        .textContent=days;
 
-    document.getElementById(id)
-      .textContent=days;
-
-  });
+    });
 
 }
 
 setInterval(updateCountdown,60000);
 
 
-/* ================= MCQ DATA ================= */
+/* MCQ */
 
 const questions=[
 
 {
- q:"2 + 2 = ?",
- options:["3","4","5","6"],
- answer:1,
- explanation:"2 + 2 = 4. ✅"
+q:"2 + 2 = ?",
+options:["3","4","5","6"],
+answer:1
 },
 
 {
- q:"H₂O කියන්නේ මොනවාද?",
- options:[
- "ඔක්සිජන්",
- "ජලය",
- "හයිඩ්‍රජන්",
- "කාබන්"
- ],
- answer:1,
- explanation:"H₂O කියන්නේ ජලයේ රසායනික සූත්‍රයයි. 💧"
+q:"H₂O කියන්නේ මොනවාද?",
+options:[
+"ඔක්සිජන්",
+"ජලය",
+"හයිඩ්‍රජන්",
+"කාබන් ඩයොක්සයිඩ්"
+],
+answer:1
 },
 
 {
- q:"ශාක ආහාර නිපදවන ක්‍රියාවලිය?",
- options:[
- "Respiration",
- "Digestion",
- "Photosynthesis",
- "Excretion"
- ],
- answer:2,
- explanation:"ශාක photosynthesis මඟින් ආහාර නිපදවයි. 🌱"
+q:"ශාකවල ආහාර නිපදවන ක්‍රියාවලිය කුමක්ද?",
+options:[
+"Respiration",
+"Digestion",
+"Photosynthesis",
+"Transpiration"
+],
+answer:2
 },
 
 {
- q:"Speed සඳහා SI unit එක?",
- options:[
- "Newton",
- "Joule",
- "m/s",
- "Watt"
- ],
- answer:2,
- explanation:"වේගයේ SI unit එක metre per second (m/s) වේ. ⚡"
+q:"වේගය (Speed) සඳහා SI unit එක කුමක්ද?",
+options:[
+"Newton",
+"Joule",
+"m/s",
+"Watt"
+],
+answer:2
 },
 
 {
- q:"pH = 7 නම් ද්‍රාවණය?",
- options:[
- "ආම්ලික",
- "ක්ෂාරීය",
- "නිරපේක්ෂ",
- "අධික ආම්ලික"
- ],
- answer:2,
- explanation:"pH 7 සාමාන්‍යයෙන් neutral solution එකක්. 🧪"
+q:"pH = 7 නම් ද්‍රාවණය සාමාන්‍යයෙන්?",
+options:[
+"ආම්ලික",
+"ක්ෂාරීය",
+"නිරපේක්ෂ",
+"අධික ආම්ලික"
+],
+answer:2
 }
 
 ];
 
-
 let currentQuestion=0;
 let score=0;
 
-
-/* ================= START MCQ ================= */
-
-function startMCQ(){
-
-  currentQuestion=0;
-  score=0;
-
-  showPage("mcq");
-
-  loadQuestion();
-
-}
-
-
-/* ================= LOAD MCQ ================= */
-
 function loadQuestion(){
 
-  const q=
-    questions[currentQuestion];
+    let q=questions[currentQuestion];
 
-  document.getElementById("qNumber")
-    .textContent=
-      currentQuestion+1;
+    document.getElementById("qNumber")
+    .textContent=currentQuestion+1;
 
-  document.getElementById("question")
+    document.getElementById("question")
     .textContent=q.q;
 
-  const box=
-    document.getElementById("options");
+    let box=
+        document.getElementById("options");
 
-  box.innerHTML="";
+    box.innerHTML="";
 
-  document.getElementById("result")
+    q.options.forEach((option,index)=>{
+
+        let btn=
+            document.createElement("button");
+
+        btn.className="option";
+        btn.textContent=
+            String.fromCharCode(65+index)+". "+option;
+
+        btn.onclick=function(){
+            answerQuestion(index,btn);
+        };
+
+        box.appendChild(btn);
+
+    });
+
+    document.getElementById("result")
     .textContent="";
 
-  document.getElementById("nextBtn")
+    document.getElementById("nextBtn")
     .style.display="none";
 
-
-  q.options.forEach((option,index)=>{
-
-    const button=
-      document.createElement("button");
-
-    button.className="option";
-
-    button.textContent=
-      String.fromCharCode(65+index)+
-      ". "+
-      option;
-
-    button.onclick=()=>{
-      answerQuestion(index,button);
-    };
-
-    box.appendChild(button);
-
-  });
-
 }
-
-
-/* ================= ANSWER ================= */
 
 function answerQuestion(index,button){
 
-  const q=
-    questions[currentQuestion];
+    let q=questions[currentQuestion];
 
-  document.que
+    document
+        .querySelectorAll(".option")
+        .forEach(b=>b.disabled=true);
+
+    if(index===q.answer){
+
+        button.classList.add("correct");
+
+        document.getElementById("result")
+        .textContent=
+            "✅ හරි! Excellent! +20 XP";
+
+        score++;
+
+        let xp=
+            Number(localStorage.getItem("xp")||120);
+
+        xp+=20;
+
+        localStorage.setItem("xp",xp);
+
+        updateXP();
+
+    }else{
+
+        button.classList.add("wrong");
+
+        document.getElementById("result")
+        .textContent=
+            "❌ වැරදියි. නිවැරදි පිළිතුර: "+
+            q.options[q.answer];
+
+    }
+
+    document.getElementById("nextBtn")
+    .style.display="block";
+
+}
+
+
+function nextQuestion(){
+
+    currentQuestion++;
+
+    if(currentQuestion>=questions.length){
+
+        alert(
+            "🎉 Test Complete!\n\n"+
+            "ඔයාගේ Score: "+
+            score+
+            "/"+
+            questions.length+
+            "\n\nLevel එක improve කරගන්න තව practice කරන්න! 💪"
+        );
+
+        currentQuestion=0;
+        score=0;
+
+        showPage("dashboard");
+
+        return;
+
+    }
+
+    loadQuestion();
+
+}
+
+
+/* XP */
+
+function updateXP(){
+
+    let xp=
+        Number(localStorage.getItem("xp")||120);
+
+    document.getElementById("xp")
+    .textContent=xp;
+
+    document.getElementById("profileXP")
+    .textContent=xp;
+
+    let level="Beginner";
+
+    if(xp>=1000) level="Master";
+    else if(xp>=700) level="Expert";
+    else if(xp>=500) level="Advanced";
+    else if(xp>=300) level="Rising Star";
+    else if(xp>=100) level="Learner";
+
+    document.getElementById("level")
+    .textContent=level;
+
+    document.getElementById("profileLevel")
+    .textContent=level;
+
+}
+
+updateXP();
+
+
+/* PAPERS */
+
+function paperMessage(){
+
+    alert(
+        "📄 Papers Library\n\n"+
+        "ඔයාගේ Past Papers / Model Papers / School Papers PDF links මෙතනට පස්සේ add කරන්න පුළුවන්. ❤️"
+    );
+
+}
+
+
+/* START MCQ */
+
+loadQuestion();
+
+</script>
+
+</body>
+</html>
