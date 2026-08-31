@@ -8,472 +8,699 @@
 
 <style>
 *{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:Arial,"Noto Sans Sinhala",sans-serif;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Noto Sans Sinhala",Arial,sans-serif;
 }
 
 :root{
-    --bg:#f5f7ff;
-    --card:#ffffff;
-    --text:#172033;
-    --muted:#70798c;
-    --primary:#6c63ff;
-    --secondary:#8e7dff;
-    --border:#e8eaf2;
-    --shadow:0 10px 35px rgba(50,50,93,.08);
+  --bg:#f5f7ff;
+  --card:#fff;
+  --text:#172033;
+  --muted:#747d91;
+  --primary:#6657ff;
+  --primary2:#9a7cff;
+  --border:#e7e9f1;
+  --green:#18a866;
+  --red:#e94d5c;
+  --yellow:#f5ad25;
+  --shadow:0 15px 40px rgba(45,50,90,.09);
 }
 
 body.dark{
-    --bg:#10131c;
-    --card:#181d29;
-    --text:#f4f6ff;
-    --muted:#a7aec0;
-    --border:#292f3d;
-    --shadow:0 10px 35px rgba(0,0,0,.25);
+  --bg:#0c1019;
+  --card:#171d29;
+  --text:#f5f7ff;
+  --muted:#a9b0c0;
+  --border:#293142;
+  --shadow:0 15px 40px rgba(0,0,0,.3);
 }
 
 body{
-    background:var(--bg);
-    color:var(--text);
-    transition:.3s;
+  background:var(--bg);
+  color:var(--text);
+  transition:.3s;
 }
 
-/* LOGIN */
+button{
+  font-family:inherit;
+}
+
+.hidden{
+  display:none!important;
+}
+
+/* ================= LOGIN ================= */
 
 #loginPage{
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    padding:20px;
-    background:
-      radial-gradient(circle at top left,#dcd9ff,transparent 35%),
-      radial-gradient(circle at bottom right,#c8f2ff,transparent 35%),
-      var(--bg);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  background:
+  radial-gradient(circle at 5% 5%,#ddd9ff,transparent 35%),
+  radial-gradient(circle at 95% 95%,#c8f1ff,transparent 35%),
+  var(--bg);
 }
 
-.login-box{
-    width:100%;
-    max-width:430px;
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:28px;
-    padding:35px 28px;
-    box-shadow:var(--shadow);
-    text-align:center;
+.loginBox{
+  width:100%;
+  max-width:440px;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:30px;
+  padding:34px 27px;
+  text-align:center;
+  box-shadow:var(--shadow);
+  animation:up .6s ease;
+}
+
+@keyframes up{
+  from{
+    opacity:0;
+    transform:translateY(25px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
 }
 
 .logo{
-    width:75px;
-    height:75px;
-    border-radius:22px;
-    margin:auto;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-size:36px;
-    background:linear-gradient(135deg,#6c63ff,#a98cff);
-    color:white;
-    box-shadow:0 12px 25px rgba(108,99,255,.25);
+  width:85px;
+  height:85px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:42px;
+  border-radius:26px;
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
+  color:white;
+  box-shadow:0 15px 30px #6657ff40;
 }
 
-.login-box h1{
-    margin-top:18px;
-    font-size:29px;
+.loginBox h1{
+  margin-top:18px;
+  font-size:30px;
 }
 
-.login-box p{
-    color:var(--muted);
-    margin:8px 0 25px;
+.loginBox p{
+  color:var(--muted);
+  margin:8px 0 24px;
+  line-height:1.6;
 }
 
 .input{
-    width:100%;
-    padding:15px;
-    border-radius:14px;
-    border:1px solid var(--border);
-    background:var(--bg);
-    color:var(--text);
-    outline:none;
-    margin-bottom:13px;
+  width:100%;
+  padding:15px;
+  border:1px solid var(--border);
+  border-radius:15px;
+  background:var(--bg);
+  color:var(--text);
+  outline:none;
+  margin-bottom:12px;
 }
 
 .btn{
-    width:100%;
-    border:0;
-    padding:15px;
-    border-radius:14px;
-    background:linear-gradient(135deg,var(--primary),var(--secondary));
-    color:white;
-    font-weight:bold;
-    cursor:pointer;
-    transition:.2s;
+  width:100%;
+  padding:15px;
+  border:0;
+  border-radius:15px;
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
+  color:#fff;
+  font-weight:800;
+  cursor:pointer;
+  transition:.2s;
 }
 
 .btn:hover{
-    transform:translateY(-2px);
+  transform:translateY(-2px);
 }
 
 .demo{
-    font-size:12px;
-    margin-top:15px;
-    color:var(--muted);
+  margin-top:13px;
+  font-size:12px;
+  color:var(--muted);
 }
 
-/* APP */
+/* OTP */
+
+.otpBox{
+  display:none;
+}
+
+.otp{
+  letter-spacing:10px;
+  text-align:center;
+  font-size:22px;
+}
+
+/* ================= HEADER ================= */
 
 #app{
-    display:none;
+  display:none;
 }
 
 header{
-    height:70px;
-    position:sticky;
-    top:0;
-    z-index:20;
-    background:var(--card);
-    border-bottom:1px solid var(--border);
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    padding:0 5%;
+  height:70px;
+  position:sticky;
+  top:0;
+  z-index:100;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 5%;
+  background:var(--card);
+  border-bottom:1px solid var(--border);
 }
 
 .brand{
-    font-weight:bold;
-    font-size:21px;
+  font-size:21px;
+  font-weight:900;
 }
 
-.header-right{
-    display:flex;
-    align-items:center;
-    gap:10px;
+.headerRight{
+  display:flex;
+  align-items:center;
+  gap:9px;
 }
 
-.icon-btn{
-    width:42px;
-    height:42px;
-    border-radius:13px;
-    border:1px solid var(--border);
-    background:var(--bg);
-    color:var(--text);
-    cursor:pointer;
+.iconBtn{
+  width:42px;
+  height:42px;
+  border:1px solid var(--border);
+  border-radius:13px;
+  background:var(--bg);
+  color:var(--text);
+  cursor:pointer;
 }
 
-.profile-btn{
-    padding:9px 13px;
-    border:0;
-    border-radius:13px;
-    background:var(--bg);
-    color:var(--text);
-    cursor:pointer;
+.profileBtn{
+  padding:10px 13px;
+  border:1px solid var(--border);
+  border-radius:13px;
+  background:var(--bg);
+  color:var(--text);
+  cursor:pointer;
 }
+
+/* ================= LAYOUT ================= */
 
 .container{
-    width:90%;
-    max-width:1200px;
-    margin:25px auto 100px;
+  width:92%;
+  max-width:1200px;
+  margin:25px auto 100px;
 }
-
-/* HERO */
-
-.hero{
-    background:linear-gradient(135deg,#6c63ff,#8f7cff,#5cc8ff);
-    color:white;
-    padding:28px;
-    border-radius:25px;
-    box-shadow:0 15px 35px rgba(108,99,255,.2);
-}
-
-.hero h2{
-    font-size:26px;
-    margin-bottom:8px;
-}
-
-.hero p{
-    opacity:.9;
-}
-
-.hero-stats{
-    display:flex;
-    gap:12px;
-    flex-wrap:wrap;
-    margin-top:20px;
-}
-
-.stat{
-    background:rgba(255,255,255,.17);
-    padding:13px 17px;
-    border-radius:15px;
-    backdrop-filter:blur(10px);
-}
-
-/* GRID */
-
-.section-title{
-    margin:30px 0 15px;
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-}
-
-.grid{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
-    gap:15px;
-}
-
-.card{
-    background:var(--card);
-    border:1px solid var(--border);
-    border-radius:20px;
-    padding:20px;
-    box-shadow:var(--shadow);
-}
-
-.subject{
-    cursor:pointer;
-    transition:.25s;
-}
-
-.subject:hover{
-    transform:translateY(-5px);
-}
-
-.subject-icon{
-    font-size:35px;
-    margin-bottom:13px;
-}
-
-.subject h3{
-    margin-bottom:5px;
-}
-
-.small{
-    color:var(--muted);
-    font-size:13px;
-}
-
-/* PROGRESS */
-
-.progress{
-    height:9px;
-    border-radius:10px;
-    background:var(--border);
-    overflow:hidden;
-    margin-top:13px;
-}
-
-.progress-bar{
-    height:100%;
-    width:65%;
-    background:linear-gradient(90deg,#6c63ff,#9d8cff);
-}
-
-/* COUNTDOWN */
-
-.countdown-grid{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:15px;
-}
-
-.count-card{
-    text-align:center;
-}
-
-.count-number{
-    font-size:28px;
-    font-weight:bold;
-    margin-top:8px;
-}
-
-/* MCQ */
-
-.question{
-    font-size:19px;
-    line-height:1.5;
-    margin-bottom:18px;
-}
-
-.option{
-    width:100%;
-    padding:14px;
-    margin:8px 0;
-    border-radius:13px;
-    border:1px solid var(--border);
-    background:var(--bg);
-    color:var(--text);
-    cursor:pointer;
-    text-align:left;
-}
-
-.option:hover{
-    border-color:var(--primary);
-}
-
-.correct{
-    border-color:#27ae60!important;
-}
-
-.wrong{
-    border-color:#e74c3c!important;
-}
-
-/* PROFILE */
-
-.profile-card{
-    text-align:center;
-}
-
-.avatar{
-    width:90px;
-    height:90px;
-    border-radius:50%;
-    margin:10px auto 15px;
-    background:linear-gradient(135deg,#6c63ff,#a98cff);
-    color:white;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    font-size:35px;
-}
-
-.badges{
-    display:flex;
-    flex-wrap:wrap;
-    gap:10px;
-    margin-top:15px;
-}
-
-.badge{
-    padding:10px 13px;
-    background:var(--bg);
-    border-radius:12px;
-    border:1px solid var(--border);
-}
-
-/* NAV */
-
-.bottom-nav{
-    position:fixed;
-    bottom:0;
-    left:0;
-    right:0;
-    z-index:30;
-    height:70px;
-    background:var(--card);
-    border-top:1px solid var(--border);
-    display:flex;
-    justify-content:center;
-    gap:35px;
-}
-
-.nav-btn{
-    background:none;
-    border:0;
-    color:var(--muted);
-    font-size:12px;
-    cursor:pointer;
-    padding:8px;
-}
-
-.nav-btn span{
-    display:block;
-    font-size:22px;
-    margin-bottom:2px;
-}
-
-/* PAGES */
 
 .page{
-    display:none;
+  display:none;
 }
 
 .page.active{
-    display:block;
+  display:block;
+  animation:fade .3s ease;
 }
 
-/* MOBILE */
-
-@media(max-width:800px){
-    .grid{
-        grid-template-columns:repeat(2,1fr);
-    }
-
-    .countdown-grid{
-        grid-template-columns:1fr;
-    }
+@keyframes fade{
+  from{opacity:0}
+  to{opacity:1}
 }
 
-@media(max-width:500px){
-    header{
-        padding:0 4%;
-    }
+/* ================= HERO ================= */
 
-    .brand{
-        font-size:17px;
-    }
+.hero{
+  padding:28px;
+  border-radius:28px;
+  color:white;
+  background:linear-gradient(135deg,#6657ff,#8f79ff,#55c9ff);
+  box-shadow:0 18px 45px #6657ff35;
+}
 
-    .container{
-        width:92%;
-    }
+.hero h2{
+  font-size:27px;
+  margin-bottom:8px;
+}
 
-    .grid{
-        grid-template-columns:1fr 1fr;
-        gap:10px;
-    }
+.hero p{
+  opacity:.92;
+  line-height:1.7;
+}
 
-    .card{
-        padding:15px;
-    }
+.stats{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:20px;
+}
 
-    .hero{
-        padding:22px;
-    }
+.stat{
+  padding:12px 15px;
+  border-radius:15px;
+  background:#ffffff22;
+  backdrop-filter:blur(10px);
+}
 
-    .bottom-nav{
-        gap:5px;
-        justify-content:space-around;
-    }
+/* ================= COMMON ================= */
+
+.title{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin:30px 0 15px;
+}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:15px;
+}
+
+.card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:21px;
+  padding:20px;
+  box-shadow:var(--shadow);
+}
+
+.small{
+  color:var(--muted);
+  font-size:13px;
+}
+
+.subject{
+  cursor:pointer;
+  transition:.25s;
+}
+
+.subject:hover{
+  transform:translateY(-6px);
+}
+
+.subjectIcon{
+  font-size:38px;
+  margin-bottom:13px;
+}
+
+.progress{
+  width:100%;
+  height:9px;
+  margin-top:12px;
+  background:var(--border);
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.bar{
+  height:100%;
+  background:linear-gradient(90deg,var(--primary),var(--primary2));
+}
+
+/* ================= QUICK ACTIONS ================= */
+
+.quickGrid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+}
+
+.quick{
+  border:1px solid var(--border);
+  background:var(--card);
+  color:var(--text);
+  border-radius:18px;
+  padding:17px;
+  cursor:pointer;
+  text-align:center;
+  box-shadow:var(--shadow);
+}
+
+.quick div{
+  font-size:27px;
+  margin-bottom:7px;
+}
+
+/* ================= MOTIVATION ================= */
+
+.motivation{
+  line-height:1.8;
+}
+
+/* ================= COUNTDOWN ================= */
+
+.countGrid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.count{
+  text-align:center;
+}
+
+.countNumber{
+  font-size:33px;
+  font-weight:900;
+  margin:9px 0 3px;
+}
+
+/* ================= LESSONS ================= */
+
+.lessonGrid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
+}
+
+.lesson{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:15px;
+}
+
+.lessonIcon{
+  font-size:32px;
+}
+
+/* ================= NOTES ================= */
+
+.note{
+  line-height:1.8;
+}
+
+.note h3{
+  margin-bottom:8px;
+}
+
+.highlight{
+  padding:13px;
+  margin-top:12px;
+  border-radius:13px;
+  background:#6657ff12;
+  border-left:4px solid var(--primary);
+}
+
+/* ================= MCQ ================= */
+
+.mcqTop{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+
+.timer{
+  padding:9px 13px;
+  border-radius:12px;
+  background:var(--bg);
+  border:1px solid var(--border);
+  font-weight:800;
+}
+
+.question{
+  font-size:20px;
+  font-weight:800;
+  line-height:1.7;
+  margin:22px 0;
+}
+
+.option{
+  width:100%;
+  padding:14px;
+  margin:8px 0;
+  border:1px solid var(--border);
+  border-radius:14px;
+  background:var(--bg);
+  color:var(--text);
+  cursor:pointer;
+  text-align:left;
+}
+
+.option:hover{
+  border-color:var(--primary);
+}
+
+.option.correct{
+  border-color:var(--green);
+  background:#18a86618;
+}
+
+.option.wrong{
+  border-color:var(--red);
+  background:#e94d5c18;
+}
+
+.explanation{
+  margin-top:15px;
+  padding:14px;
+  border-radius:14px;
+  background:var(--bg);
+  line-height:1.7;
+}
+
+/* ================= LEVEL ================= */
+
+.levelCard{
+  text-align:center;
+}
+
+.levelCircle{
+  width:120px;
+  height:120px;
+  margin:15px auto;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:38px;
+  font-weight:900;
+  color:white;
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
+}
+
+.levelName{
+  font-size:22px;
+  font-weight:900;
+}
+
+/* ================= PAPERS ================= */
+
+.paperIcon{
+  font-size:38px;
+  margin-bottom:12px;
+}
+
+.paper{
+  transition:.2s;
+}
+
+.paper:hover{
+  transform:translateY(-4px);
+}
+
+/* ================= PROFILE ================= */
+
+.profileCard{
+  max-width:650px;
+  margin:auto;
+  text-align:center;
+}
+
+.avatar{
+  width:100px;
+  height:100px;
+  margin:5px auto 15px;
+  border-radius:50%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:white;
+  font-size:43px;
+  background:linear-gradient(135deg,var(--primary),var(--primary2));
+}
+
+.badges{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:9px;
+  margin:20px 0;
+}
+
+.badge{
+  padding:10px 13px;
+  border:1px solid var(--border);
+  background:var(--bg);
+  border-radius:13px;
+}
+
+/* ================= NAV ================= */
+
+.bottomNav{
+  height:73px;
+  position:fixed;
+  left:0;
+  right:0;
+  bottom:0;
+  z-index:150;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:38px;
+  background:var(--card);
+  border-top:1px solid var(--border);
+}
+
+.nav{
+  border:0;
+  background:none;
+  color:var(--muted);
+  cursor:pointer;
+  font-size:12px;
+}
+
+.nav span{
+  display:block;
+  font-size:22px;
+  margin-bottom:2px;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:850px){
+
+  .grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .quickGrid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+}
+
+@media(max-width:550px){
+
+  header{
+    padding:0 4%;
+  }
+
+  .brand{
+    font-size:17px;
+  }
+
+  .profileBtn{
+    font-size:12px;
+  }
+
+  .container{
+    width:93%;
+  }
+
+  .grid{
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+
+  .card{
+    padding:15px;
+  }
+
+  .hero{
+    padding:22px;
+  }
+
+  .hero h2{
+    font-size:22px;
+  }
+
+  .countGrid{
+    grid-template-columns:1fr;
+  }
+
+  .lessonGrid{
+    grid-template-columns:1fr;
+  }
+
+  .bottomNav{
+    justify-content:space-around;
+    gap:0;
+  }
+
 }
 </style>
 </head>
 
 <body>
 
-<!-- LOGIN -->
+
+<!-- ======================================================
+     LOGIN
+====================================================== -->
 
 <section id="loginPage">
 
-<div class="login-box">
+<div class="loginBox">
 
 <div class="logo">📚</div>
 
 <h1>StudyVerse 📚💡</h1>
 
-<p>ඔයාගේ smart study journey එක අදින් පටන් ගමු! 🚀</p>
+<p>
+A/L journey එක smart විදිහට ජයගමු! 🚀
+</p>
+
+<div id="loginForm">
 
 <input
 id="nameInput"
 class="input"
-type="text"
 placeholder="ඔයාගේ නම">
 
 <input
-id="emailInput"
+id="contactInput"
 class="input"
-type="text"
 placeholder="Email / Phone Number">
 
-<button class="btn" onclick="login()">
-🚀 StudyVerse වෙත ඇතුල් වෙන්න
+<button class="btn" onclick="sendOTP()">
+🔐 OTP ලබාගන්න
 </button>
 
-<div class="demo">
-Demo version • Free to use
+</div>
+
+
+<div id="otpBox" class="otpBox">
+
+<p>
+ඔයාට ලැබුණු OTP එක ඇතුළත් කරන්න.
+</p>
+
+<input
+id="otpInput"
+maxlength="6"
+class="input otp"
+placeholder="••••••">
+
+<button class="btn" onclick="verifyOTP()">
+✅ Verify & Login
+</button>
+
+<br><br>
+
+<button class="btn"
+style="background:var(--bg);color:var(--text)"
+onclick="backLogin()">
+← ආපසු
+</button>
+
+<p id="demoOTP"
+class="demo">
+</p>
+
 </div>
 
 </div>
@@ -481,7 +708,9 @@ Demo version • Free to use
 </section>
 
 
-<!-- APP -->
+<!-- ======================================================
+     APP
+====================================================== -->
 
 <div id="app">
 
@@ -491,14 +720,16 @@ Demo version • Free to use
 📚 StudyVerse
 </div>
 
-<div class="header-right">
+<div class="headerRight">
 
-<button class="icon-btn" onclick="toggleDark()">
+<button class="iconBtn"
+onclick="toggleDark()">
 🌙
 </button>
 
-<button class="profile-btn" onclick="showPage('profile')">
-👤 <span id="profileName">Student</span>
+<button class="profileBtn"
+onclick="showPage('profile')">
+👤 <span id="headerName">Student</span>
 </button>
 
 </div>
@@ -509,7 +740,9 @@ Demo version • Free to use
 <main class="container">
 
 
-<!-- DASHBOARD -->
+<!-- ======================================================
+     DASHBOARD
+====================================================== -->
 
 <section id="dashboard" class="page active">
 
@@ -520,13 +753,14 @@ Demo version • Free to use
 </h2>
 
 <p>
-අදත් පොඩි step එකක් ගන්න. ඔයාගේ future එක build වෙන්නේ අද කරන වැඩෙන්. 💪
+අදත් ඔයාගේ dream එක වෙනුවෙන් එක step එකක් ගන්න.
+Consistency තමයි secret එක. 🔥
 </p>
 
-<div class="hero-stats">
+<div class="stats">
 
 <div class="stat">
-🔥 <b id="streak">1</b> Day Streak
+🔥 <b id="streak">1</b> Day
 </div>
 
 <div class="stat">
@@ -542,94 +776,206 @@ Demo version • Free to use
 </div>
 
 
-<div class="section-title">
+<div class="title">
+<h2>⚡ Quick Actions</h2>
+</div>
+
+<div class="quickGrid">
+
+<button class="quick"
+onclick="showPage('subjectPage')">
+<div>📚</div>
+Study
+</button>
+
+<button class="quick"
+onclick="startMCQ()">
+<div>🎯</div>
+MCQ
+</button>
+
+<button class="quick"
+onclick="showPage('papers')">
+<div>📄</div>
+Papers
+</button>
+
+<button class="quick"
+onclick="showPage('profile')">
+<div>🏆</div>
+My Level
+</button>
+
+</div>
+
+
+<div class="title">
 <h2>📚 Subjects</h2>
 </div>
 
-
 <div class="grid">
 
-<div class="card subject" onclick="openSubject('Combined Mathematics')">
-<div class="subject-icon">📐</div>
+
+<div class="card subject"
+onclick="openSubject('Combined Mathematics','📐')">
+
+<div class="subjectIcon">📐</div>
+
 <h3>Maths</h3>
-<p class="small">Combined Mathematics</p>
+
+<p class="small">
+Combined Mathematics
+</p>
+
+<div class="progress">
+<div class="bar" style="width:65%"></div>
 </div>
 
-<div class="card subject" onclick="openSubject('Biology')">
-<div class="subject-icon">🧬</div>
+</div>
+
+
+<div class="card subject"
+onclick="openSubject('Biology','🧬')">
+
+<div class="subjectIcon">🧬</div>
+
 <h3>Biology</h3>
-<p class="small">Life & Science</p>
+
+<p class="small">
+Biology
+</p>
+
+<div class="progress">
+<div class="bar" style="width:48%"></div>
 </div>
 
-<div class="card subject" onclick="openSubject('Physics')">
-<div class="subject-icon">⚡</div>
+</div>
+
+
+<div class="card subject"
+onclick="openSubject('Physics','⚡')">
+
+<div class="subjectIcon">⚡</div>
+
 <h3>Physics</h3>
-<p class="small">Physics concepts</p>
+
+<p class="small">
+Physics
+</p>
+
+<div class="progress">
+<div class="bar" style="width:38%"></div>
 </div>
 
-<div class="card subject" onclick="openSubject('Chemistry')">
-<div class="subject-icon">🧪</div>
+</div>
+
+
+<div class="card subject"
+onclick="openSubject('Chemistry','🧪')">
+
+<div class="subjectIcon">🧪</div>
+
 <h3>Chemistry</h3>
-<p class="small">Chemistry concepts</p>
+
+<p class="small">
+Chemistry
+</p>
+
+<div class="progress">
+<div class="bar" style="width:52%"></div>
 </div>
 
 </div>
 
+</div>
 
-<div class="section-title">
+
+<div class="title">
 <h2>📈 Today's Progress</h2>
 </div>
 
 <div class="card">
 
-<p>අද Study Goal — <b>65%</b></p>
+<p>
+Daily Study Goal — <b>65%</b>
+</p>
 
 <div class="progress">
-<div class="progress-bar"></div>
+<div class="bar" style="width:65%"></div>
 </div>
 
 <p class="small" style="margin-top:10px">
-තව විනාඩි 42ක් study කළොත් අද goal එක complete! 🎯
+🎯 අද goal එක complete කරන්න තව පොඩ්ඩයි!
 </p>
 
 </div>
 
 
-<div class="section-title">
+<div class="title">
 <h2>💡 අදගේ Motivation</h2>
 </div>
 
-<div class="card">
+<div class="card motivation">
 
 <h3 id="motivation">
-"ඔයාට බැරි කියලා හිතෙන තැන තමයි තව ටිකක් උත්සාහ කරන්න ඕන තැන." 💜
+Loading...
 </h3>
 
 </div>
 
 
-<div class="section-title">
+<div class="title">
 <h2>⏳ A/L Countdown</h2>
 </div>
 
-<div class="countdown-grid">
 
-<div class="card count-card">
-<h3>A/L 2027</h3>
-<div class="count-number" id="count2027">--</div>
-<p class="small">Days Remaining</p>
+<div class="countGrid">
+
+<div class="card count">
+
+<h3>🎓 A/L 2027</h3>
+
+<div class="countNumber"
+id="count2027">
+--
 </div>
 
-<div class="card count-card">
-<h3>A/L 2028</h3>
-<div class="count-number" id="count2028">--</div>
-<p class="small">Days Remaining</p>
+<p class="small">
+Days Remaining
+</p>
+
 </div>
 
-<div class="card count-card">
-<h3>A/L 2029</h3>
-<div class="count-number" id="count2029">--</div>
-<p class="small">Days Remaining</p>
+
+<div class="card count">
+
+<h3>🎓 A/L 2028</h3>
+
+<div class="countNumber"
+id="count2028">
+--
+</div>
+
+<p class="small">
+Days Remaining
+</p>
+
+</div>
+
+
+<div class="card count">
+
+<h3>🎓 A/L 2029</h3>
+
+<div class="countNumber"
+id="count2029">
+--
+</div>
+
+<p class="small">
+Days Remaining
+</p>
+
 </div>
 
 </div>
@@ -637,79 +983,328 @@ Demo version • Free to use
 </section>
 
 
-<!-- SUBJECT PAGE -->
+<!-- ======================================================
+     SUBJECTS
+====================================================== -->
 
 <section id="subjectPage" class="page">
 
-<div class="section-title">
-<h2 id="subjectTitle">📚 Subject</h2>
+<div class="title">
+
+<h2 id="subjectTitle">
+📚 Subject
+</h2>
+
 </div>
+
+
+<div class="lessonGrid">
+
+
+<div class="card lesson">
+
+<div>
+<div class="lessonIcon">🧠</div>
+<h3>Mind Maps</h3>
+<p class="small">
+පාඩම ඉක්මනින් revise කරන්න.
+</p>
+</div>
+
+<button class="btn"
+style="width:auto"
+onclick="showMindMap()">
+Open
+</button>
+
+</div>
+
+
+<div class="card lesson">
+
+<div>
+<div class="lessonIcon">📝</div>
+<h3>Short Notes</h3>
+<p class="small">
+Quick revision notes.
+</p>
+</div>
+
+<button class="btn"
+style="width:auto"
+onclick="showNotes()">
+Open
+</button>
+
+</div>
+
+
+<div class="card lesson">
+
+<div>
+<div class="lessonIcon">🎯</div>
+<h3>MCQ Practice</h3>
+<p class="small">
+Knowledge test කරන්න.
+</p>
+</div>
+
+<button class="btn"
+style="width:auto"
+onclick="startMCQ()">
+Start
+</button>
+
+</div>
+
+
+<div class="card lesson">
+
+<div>
+<div class="lessonIcon">📄</div>
+<h3>Past Papers</h3>
+<p class="small">
+Practice papers.
+</p>
+</div>
+
+<button class="btn"
+style="width:auto"
+onclick="showPage('papers')">
+Open
+</button>
+
+</div>
+
+</div>
+
+
+<div class="title">
+<h2>📖 Sample Lessons</h2>
+</div>
+
 
 <div class="grid">
 
-<div class="card subject">
-<div class="subject-icon">🧠</div>
-<h3>Mind Maps</h3>
-<p class="small">Sinhala mind maps</p>
+
+<div class="card subject"
+onclick="showNotes()">
+
+<div class="subjectIcon">📘</div>
+
+<h3>Lesson 01</h3>
+
+<p class="small">
+Introduction & Basics
+</p>
+
 </div>
 
-<div class="card subject">
-<div class="subject-icon">📝</div>
-<h3>Short Notes</h3>
-<p class="small">Quick revision notes</p>
+
+<div class="card subject"
+onclick="showMindMap()">
+
+<div class="subjectIcon">🧠</div>
+
+<h3>Lesson 02</h3>
+
+<p class="small">
+Key Concepts
+</p>
+
 </div>
 
-<div class="card subject" onclick="showPage('mcq')">
-<div class="subject-icon">🎯</div>
-<h3>MCQ Test</h3>
-<p class="small">Test your knowledge</p>
+
+<div class="card subject"
+onclick="startMCQ()">
+
+<div class="subjectIcon">🎯</div>
+
+<h3>Lesson 03</h3>
+
+<p class="small">
+MCQ Challenge
+</p>
+
 </div>
 
-<div class="card subject">
-<div class="subject-icon">📄</div>
-<h3>Past Papers</h3>
-<p class="small">Past & model papers</p>
+
+<div class="card subject"
+onclick="showPage('papers')">
+
+<div class="subjectIcon">📄</div>
+
+<h3>Lesson Papers</h3>
+
+<p class="small">
+Practice questions
+</p>
+
 </div>
+
+</div>
+
+</section>
+
+
+<!-- ======================================================
+     NOTES
+====================================================== -->
+
+<section id="notesPage" class="page">
+
+<div class="title">
+<h2>📝 Short Notes</h2>
+</div>
+
+<div class="card note">
+
+<h3>📌 Quick Revision</h3>
+
+<p>
+මේ section එකට ඔයා පස්සේ දෙන Sinhala notes
+lesson-by-lesson add කරන්න පුළුවන්.
+</p>
+
+<div class="highlight">
+
+<b>⭐ Important:</b><br>
+
+Exam එකට වැදගත් concepts, definitions,
+formulas සහ key points මෙතන short & simple
+විදිහට පෙන්වන්න පුළුවන්.
 
 </div>
 
 <br>
 
-<button class="btn" onclick="showPage('dashboard')">
-← Dashboard වෙත
+<h3>🧠 Study Tip</h3>
+
+<p>
+Short notes කියවලා පස්සේ MCQ test එකක් කරන්න.
+එතකොට මතක තියාගැනීම තවත් හොඳ වෙනවා. 🔥
+</p>
+
+</div>
+
+<br>
+
+<button class="btn"
+onclick="showPage('subjectPage')">
+← Subject එකට
 </button>
 
 </section>
 
 
-<!-- MCQ PAGE -->
+<!-- ======================================================
+     MIND MAP
+====================================================== -->
 
-<section id="mcq" class="page">
+<section id="mindmapPage" class="page">
 
-<div class="section-title">
-<h2>🎯 MCQ Arena</h2>
+<div class="title">
+<h2>🧠 Sinhala Mind Map</h2>
 </div>
 
 <div class="card">
 
-<p class="small">
-Question <span id="qNumber">1</span> / 5
-</p>
+<div style="text-align:center;font-size:45px">
+🧠
+</div>
 
 <br>
 
-<div class="question" id="question">
-2 + 2 = ?
+<div class="grid">
+
+<div class="card">
+<h3>📌 Main Idea</h3>
+<p class="small">
+Core concept
+</p>
 </div>
+
+<div class="card">
+<h3>🔗 Connection</h3>
+<p class="small">
+Related concept
+</p>
+</div>
+
+<div class="card">
+<h3>⭐ Important</h3>
+<p class="small">
+Exam point
+</p>
+</div>
+
+<div class="card">
+<h3>🎯 Practice</h3>
+<p class="small">
+MCQ practice
+</p>
+</div>
+
+</div>
+
+<div class="highlight">
+
+💡 <b>StudyVerse Tip:</b><br>
+Mind map එක බලලා පොත වහලා
+ඔයාට මතක තියෙන points කියලා බලන්න.
+
+</div>
+
+</div>
+
+<br>
+
+<button class="btn"
+onclick="showPage('subjectPage')">
+← Subject එකට
+</button>
+
+</section>
+
+
+<!-- ======================================================
+     MCQ
+====================================================== -->
+
+<section id="mcq" class="page">
+
+<div class="card">
+
+<div class="mcqTop">
+
+<p class="small">
+Question <b id="qNumber">1</b> / 5
+</p>
+
+<div class="timer">
+⏱️ <span id="timer">30</span>s
+</div>
+
+</div>
+
+
+<div class="question"
+id="question">
+Loading...
+</div>
+
 
 <div id="options"></div>
 
-<p id="result" style="margin-top:15px;font-weight:bold"></p>
 
-<button
-id="nextBtn"
+<div id="explanation"
+class="explanation hidden">
+</div>
+
+
+<button id="nextBtn"
 class="btn"
-style="margin-top:15px;display:none"
+style="display:none;margin-top:15px"
 onclick="nextQuestion()">
 Next Question →
 </button>
@@ -719,41 +1314,97 @@ Next Question →
 </section>
 
 
-<!-- PAPERS -->
+<!-- ======================================================
+     PAPERS
+====================================================== -->
 
 <section id="papers" class="page">
 
-<div class="section-title">
+<div class="title">
 <h2>📄 Papers Library</h2>
 </div>
 
+
 <div class="grid">
 
-<div class="card">
-<h3>📚 Past Papers</h3>
-<p class="small">A/L previous papers</p>
+
+<div class="card paper">
+
+<div class="paperIcon">📚</div>
+
+<h3>Past Papers</h3>
+
+<p class="small">
+A/L previous papers
+</p>
+
 <br>
-<button class="btn" onclick="paperMessage()">
-View Papers
+
+<button class="btn"
+onclick="paperMessage('Past Papers')">
+Open
 </button>
+
 </div>
 
-<div class="card">
-<h3>📝 Model Papers</h3>
-<p class="small">Practice papers</p>
+
+<div class="card paper">
+
+<div class="paperIcon">📝</div>
+
+<h3>Model Papers</h3>
+
+<p class="small">
+Practice papers
+</p>
+
 <br>
-<button class="btn" onclick="paperMessage()">
-View Papers
+
+<button class="btn"
+onclick="paperMessage('Model Papers')">
+Open
 </button>
+
 </div>
 
-<div class="card">
-<h3>🏫 School Papers</h3>
-<p class="small">School examination papers</p>
+
+<div class="card paper">
+
+<div class="paperIcon">🏫</div>
+
+<h3>School Papers</h3>
+
+<p class="small">
+School papers
+</p>
+
 <br>
-<button class="btn" onclick="paperMessage()">
-View Papers
+
+<button class="btn"
+onclick="paperMessage('School Papers')">
+Open
 </button>
+
+</div>
+
+
+<div class="card paper">
+
+<div class="paperIcon">⬇️</div>
+
+<h3>PDF Library</h3>
+
+<p class="small">
+Download section
+</p>
+
+<br>
+
+<button class="btn"
+onclick="paperMessage('PDF Library')">
+Open
+</button>
+
 </div>
 
 </div>
@@ -761,35 +1412,58 @@ View Papers
 </section>
 
 
-<!-- PROFILE -->
+<!-- ======================================================
+     PROFILE
+====================================================== -->
 
 <section id="profile" class="page">
 
-<div class="card profile-card">
+<div class="card profileCard">
 
 <div class="avatar">
 👤
 </div>
 
-<h2 id="profileFullName">
+<h2 id="profileName">
 Student
 </h2>
 
-<p class="small" id="profileEmail">
+<p class="small"
+id="profileEmail">
 student@example.com
 </p>
 
 <br>
 
-<h3>🏆 <span id="profileLevel">Learner</span></h3>
+<div class="levelCard">
 
-<p class="small">
-⭐ XP: <span id="profileXP">120</span>
+<div class="levelCircle"
+id="levelCircle">
+L
+</div>
+
+<div class="levelName"
+id="profileLevel">
+Learner
+</div>
+
+<p class="small"
+style="margin-top:6px">
+⭐ <span id="profileXP">120</span> XP
 </p>
 
-<div class="progress">
-<div class="progress-bar" id="profileProgress"></div>
 </div>
+
+
+<div class="progress">
+
+<div class="bar"
+id="profileBar"
+style="width:30%">
+</div>
+
+</div>
+
 
 <div class="badges">
 
@@ -805,11 +1479,15 @@ student@example.com
 📚 Study Beginner
 </div>
 
+<div class="badge">
+⭐ XP Hunter
 </div>
 
-<br>
+</div>
 
-<button class="btn" onclick="logout()">
+
+<button class="btn"
+onclick="logout()">
 🚪 Logout
 </button>
 
@@ -821,452 +1499,10 @@ student@example.com
 </main>
 
 
-<!-- NAVIGATION -->
+<!-- ======================================================
+     NAV
+====================================================== -->
 
-<nav class="bottom-nav">
+<nav class="bottomNav">
 
-<button class="nav-btn" onclick="showPage('dashboard')">
-<span>🏠</span>
-Home
-</button>
-
-<button class="nav-btn" onclick="showPage('subjectPage')">
-<span>📚</span>
-Subjects
-</button>
-
-<button class="nav-btn" onclick="showPage('mcq')">
-<span>🎯</span>
-MCQ
-</button>
-
-<button class="nav-btn" onclick="showPage('papers')">
-<span>📄</span>
-Papers
-</button>
-
-<button class="nav-btn" onclick="showPage('profile')">
-<span>👤</span>
-Profile
-</button>
-
-</nav>
-
-</div>
-
-
-<script>
-
-/* LOGIN */
-
-function login(){
-
-    let name =
-        document.getElementById("nameInput").value.trim();
-
-    let email =
-        document.getElementById("emailInput").value.trim();
-
-    if(name === "" || email === ""){
-        alert("කරුණාකර නම සහ Email / Phone Number එක දෙන්න ❤️");
-        return;
-    }
-
-    localStorage.setItem("studyName",name);
-    localStorage.setItem("studyEmail",email);
-
-    loadUser();
-
-    document.getElementById("loginPage").style.display="none";
-    document.getElementById("app").style.display="block";
-
-    showPage("dashboard");
-}
-
-
-/* USER */
-
-function loadUser(){
-
-    let name =
-        localStorage.getItem("studyName") || "Student";
-
-    let email =
-        localStorage.getItem("studyEmail") || "";
-
-    document.getElementById("profileName").textContent=name;
-    document.getElementById("welcome").textContent=
-        "ආයුබෝවන් "+name+"! 👋";
-
-    document.getElementById("profileFullName").textContent=name;
-    document.getElementById("profileEmail").textContent=email;
-
-}
-
-window.onload=function(){
-
-    if(localStorage.getItem("studyName")){
-
-        document.getElementById("loginPage").style.display="none";
-        document.getElementById("app").style.display="block";
-
-        loadUser();
-
-    }
-
-    setMotivation();
-    updateCountdown();
-};
-
-
-/* LOGOUT */
-
-function logout(){
-
-    localStorage.removeItem("studyName");
-    localStorage.removeItem("studyEmail");
-
-    location.reload();
-
-}
-
-
-/* PAGE SYSTEM */
-
-function showPage(page){
-
-    document.querySelectorAll(".page")
-    .forEach(p=>p.classList.remove("active"));
-
-    document.getElementById(page)
-    .classList.add("active");
-
-    window.scrollTo(0,0);
-
-}
-
-
-/* SUBJECT */
-
-function openSubject(subject){
-
-    document.getElementById("subjectTitle").textContent=
-        "📚 "+subject;
-
-    showPage("subjectPage");
-
-}
-
-
-/* DARK MODE */
-
-function toggleDark(){
-
-    document.body.classList.toggle("dark");
-
-    localStorage.setItem(
-        "darkMode",
-        document.body.classList.contains("dark")
-    );
-
-}
-
-if(localStorage.getItem("darkMode")==="true"){
-    document.body.classList.add("dark");
-}
-
-
-/* MOTIVATION */
-
-const motivations=[
-
-"ඔයාට බැරි කියලා හිතෙන තැන තමයි තව ටිකක් උත්සාහ කරන්න ඕන තැන. 💜",
-
-"අද කරන පැය 1ක මහන්සිය හෙට result එකක් වෙලා එනවා. 🌱",
-
-"Slow progress is still progress. ඉස්සරහටම යන්න! 🚀",
-
-"අනිත් අය එක්ක compare වෙන්න එපා. ඊයේ හිටපු ඔයාට වඩා අද හොඳ වෙන්න. 💪",
-
-"ඔයාගේ dream එකට අද එක step එකක් ළඟා වෙන්න. ⭐",
-
-"Perfect වෙන්න ඕන නෑ. Consistent වෙන්න. 🔥",
-
-"අද study කරන්න හිත නැති වුණත් විනාඩි 10කින් පටන් ගන්න. 📚"
-
-];
-
-function setMotivation(){
-
-    let day =
-        new Date().getDate();
-
-    document.getElementById("motivation")
-    .textContent =
-        motivations[day % motivations.length];
-
-}
-
-
-/* COUNTDOWN */
-
-function updateCountdown(){
-
-    let now=new Date();
-
-    let years=[
-        {id:"count2027",year:2027},
-        {id:"count2028",year:2028},
-        {id:"count2029",year:2029}
-    ];
-
-    years.forEach(item=>{
-
-        let target=
-            new Date(item.year,7,1);
-
-        let diff=
-            target-now;
-
-        let days=
-            Math.max(
-                0,
-                Math.ceil(
-                    diff/(1000*60*60*24)
-                )
-            );
-
-        document.getElementById(item.id)
-        .textContent=days;
-
-    });
-
-}
-
-setInterval(updateCountdown,60000);
-
-
-/* MCQ */
-
-const questions=[
-
-{
-q:"2 + 2 = ?",
-options:["3","4","5","6"],
-answer:1
-},
-
-{
-q:"H₂O කියන්නේ මොනවාද?",
-options:[
-"ඔක්සිජන්",
-"ජලය",
-"හයිඩ්‍රජන්",
-"කාබන් ඩයොක්සයිඩ්"
-],
-answer:1
-},
-
-{
-q:"ශාකවල ආහාර නිපදවන ක්‍රියාවලිය කුමක්ද?",
-options:[
-"Respiration",
-"Digestion",
-"Photosynthesis",
-"Transpiration"
-],
-answer:2
-},
-
-{
-q:"වේගය (Speed) සඳහා SI unit එක කුමක්ද?",
-options:[
-"Newton",
-"Joule",
-"m/s",
-"Watt"
-],
-answer:2
-},
-
-{
-q:"pH = 7 නම් ද්‍රාවණය සාමාන්‍යයෙන්?",
-options:[
-"ආම්ලික",
-"ක්ෂාරීය",
-"නිරපේක්ෂ",
-"අධික ආම්ලික"
-],
-answer:2
-}
-
-];
-
-let currentQuestion=0;
-let score=0;
-
-function loadQuestion(){
-
-    let q=questions[currentQuestion];
-
-    document.getElementById("qNumber")
-    .textContent=currentQuestion+1;
-
-    document.getElementById("question")
-    .textContent=q.q;
-
-    let box=
-        document.getElementById("options");
-
-    box.innerHTML="";
-
-    q.options.forEach((option,index)=>{
-
-        let btn=
-            document.createElement("button");
-
-        btn.className="option";
-        btn.textContent=
-            String.fromCharCode(65+index)+". "+option;
-
-        btn.onclick=function(){
-            answerQuestion(index,btn);
-        };
-
-        box.appendChild(btn);
-
-    });
-
-    document.getElementById("result")
-    .textContent="";
-
-    document.getElementById("nextBtn")
-    .style.display="none";
-
-}
-
-function answerQuestion(index,button){
-
-    let q=questions[currentQuestion];
-
-    document
-        .querySelectorAll(".option")
-        .forEach(b=>b.disabled=true);
-
-    if(index===q.answer){
-
-        button.classList.add("correct");
-
-        document.getElementById("result")
-        .textContent=
-            "✅ හරි! Excellent! +20 XP";
-
-        score++;
-
-        let xp=
-            Number(localStorage.getItem("xp")||120);
-
-        xp+=20;
-
-        localStorage.setItem("xp",xp);
-
-        updateXP();
-
-    }else{
-
-        button.classList.add("wrong");
-
-        document.getElementById("result")
-        .textContent=
-            "❌ වැරදියි. නිවැරදි පිළිතුර: "+
-            q.options[q.answer];
-
-    }
-
-    document.getElementById("nextBtn")
-    .style.display="block";
-
-}
-
-
-function nextQuestion(){
-
-    currentQuestion++;
-
-    if(currentQuestion>=questions.length){
-
-        alert(
-            "🎉 Test Complete!\n\n"+
-            "ඔයාගේ Score: "+
-            score+
-            "/"+
-            questions.length+
-            "\n\nLevel එක improve කරගන්න තව practice කරන්න! 💪"
-        );
-
-        currentQuestion=0;
-        score=0;
-
-        showPage("dashboard");
-
-        return;
-
-    }
-
-    loadQuestion();
-
-}
-
-
-/* XP */
-
-function updateXP(){
-
-    let xp=
-        Number(localStorage.getItem("xp")||120);
-
-    document.getElementById("xp")
-    .textContent=xp;
-
-    document.getElementById("profileXP")
-    .textContent=xp;
-
-    let level="Beginner";
-
-    if(xp>=1000) level="Master";
-    else if(xp>=700) level="Expert";
-    else if(xp>=500) level="Advanced";
-    else if(xp>=300) level="Rising Star";
-    else if(xp>=100) level="Learner";
-
-    document.getElementById("level")
-    .textContent=level;
-
-    document.getElementById("profileLevel")
-    .textContent=level;
-
-}
-
-updateXP();
-
-
-/* PAPERS */
-
-function paperMessage(){
-
-    alert(
-        "📄 Papers Library\n\n"+
-        "ඔයාගේ Past Papers / Model Papers / School Papers PDF links මෙතනට පස්සේ add කරන්න පුළුවන්. ❤️"
-    );
-
-}
-
-
-/* START MCQ */
-
-loadQuestion();
-
-</script>
-
-</body>
-</html>
+<but
